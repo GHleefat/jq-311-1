@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lora:wght@400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Source Serif Pro", Georgia, serif;
+    background-color: #f5efe0;
+    color: #2a1e14;
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  ::selection {
+    background-color: rgba(166, 46, 46, 0.2);
+    color: #2a1e14;
+  }
+}
+
+@layer components {
+  .stamp-card {
+    position: relative;
+    background: #fbf7ec;
+    border: 2px solid #d4c18d;
+    padding: 12px;
+    box-shadow: 0 2px 10px -2px rgba(74, 55, 30, 0.2);
+    transition: all 0.3s ease;
+  }
+  .stamp-card::before,
+  .stamp-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .stamp-card::before {
+    background-image: radial-gradient(circle, #f5efe0 3px, transparent 3px);
+    background-size: 12px 12px;
+    background-position: -6px 0;
+    mask-image:
+      linear-gradient(to right, black 4px, transparent 4px),
+      linear-gradient(
+        to right,
+        transparent calc(100% - 4px),
+        black calc(100% - 4px)
+      ),
+      linear-gradient(to bottom, black 4px, transparent 4px),
+      linear-gradient(
+        to bottom,
+        transparent calc(100% - 4px),
+        black calc(100% - 4px)
+      );
+    -webkit-mask-composite: source-over;
+  }
+  .stamp-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px -6px rgba(74, 55, 30, 0.35);
+  }
+  .perf-border {
+    --p: 6px;
+    --r: 6px;
+    -webkit-mask:
+      radial-gradient(var(--r) at var(--p) 50%, #0000 97%, #000) var(--p) 0/100%
+        calc(100% - 2 * var(--p)) no-repeat,
+      radial-gradient(var(--r) at 50% var(--p), #0000 97%, #000) 0 var(--p) /
+        calc(100% - 2 * var(--p)) 100% no-repeat,
+      linear-gradient(#000 0 0) content-box;
+    mask:
+      radial-gradient(var(--r) at var(--p) 50%, #0000 97%, #000) var(--p) 0/100%
+        calc(100% - 2 * var(--p)) no-repeat,
+      radial-gradient(var(--r) at 50% var(--p), #0000 97%, #000) 0 var(--p) /
+        calc(100% - 2 * var(--p)) 100% no-repeat,
+      linear-gradient(#000 0 0) content-box;
+    padding: var(--p);
+  }
+  .btn-vintage {
+    @apply font-display font-semibold px-5 py-2.5 rounded-md transition-all duration-200;
+    @apply bg-sepia-500 text-parchment-50 border border-sepia-600;
+    @apply shadow-md hover:shadow-vintage hover:bg-sepia-600;
+    @apply active:shadow-pressed active:translate-y-0.5;
+  }
+  .btn-vintage-secondary {
+    @apply font-display font-semibold px-5 py-2.5 rounded-md transition-all duration-200;
+    @apply bg-parchment-100 text-ink-800 border border-sepia-300;
+    @apply hover:bg-parchment-200 hover:border-sepia-400;
+    @apply active:shadow-pressed active:translate-y-0.5;
+  }
+  .btn-postmark {
+    @apply font-display font-semibold px-5 py-2.5 rounded-md transition-all duration-200;
+    @apply bg-postmark-500 text-parchment-50 border border-postmark-600;
+    @apply shadow-md hover:bg-postmark-600 hover:shadow-vintage;
+    @apply active:shadow-pressed active:translate-y-0.5;
+  }
+  .input-vintage {
+    @apply w-full px-4 py-2.5 rounded-md bg-parchment-50 border border-sepia-300;
+    @apply text-ink-800 placeholder-sepia-300 font-serif;
+    @apply focus:outline-none focus:border-sepia-500 focus:ring-2 focus:ring-sepia-200;
+    @apply transition-all duration-200;
+  }
+  .label-vintage {
+    @apply block font-display font-semibold text-ink-700 text-sm mb-1.5;
+  }
+  .card-vintage {
+    @apply bg-parchment-50 rounded-lg border border-sepia-200 shadow-card;
+    @apply bg-paper-texture;
+  }
+  .tag-vintage {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-serif;
+    @apply bg-sepia-100 text-sepia-700 border border-sepia-200;
+  }
+  .tag-postmark {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-serif;
+    @apply bg-postmark-500/10 text-postmark-600 border border-postmark-500/30;
+  }
+  .stagger-item {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .text-shadow-vintage {
+    text-shadow: 0 1px 2px rgba(42, 30, 20, 0.1);
+  }
+  .scrollbar-vintage::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-vintage::-webkit-scrollbar-track {
+    background: #ede4cc;
+    border-radius: 4px;
+  }
+  .scrollbar-vintage::-webkit-scrollbar-thumb {
+    background: #a88445;
+    border-radius: 4px;
+  }
+  .scrollbar-vintage::-webkit-scrollbar-thumb:hover {
+    background: #8b5a2b;
+  }
+}
